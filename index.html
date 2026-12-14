@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Planner</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%239887ef' stroke-width='4'/%3E%3Cpath d='M16 9v7l5 3' stroke='%23efefef' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Study Planner</span>
+    </div>
+
+    <nav class="nav" id="nav">
+      <a href="#/today" data-route="today"><span class="ico" data-icon="sun"></span>Today</a>
+      <a href="#/week" data-route="week"><span class="ico" data-icon="calendar"></span>Week</a>
+      <a href="#/projects" data-route="projects"><span class="ico" data-icon="grid"></span>Projects</a>
+      <a href="#/deadlines" data-route="deadlines"><span class="ico" data-icon="flag"></span>Deadlines</a>
+      <a href="#/stats" data-route="stats"><span class="ico" data-icon="chart"></span>Stats</a>
+    </nav>
+
+    <div class="side-block">
+      <div class="side-label">Show</div>
+      <div class="seg seg-full" id="space-seg">
+        <button data-act="space" data-space="all">All</button>
+        <button data-act="space" data-space="study">Study</button>
+        <button data-act="space" data-space="work">Work</button>
+      </div>
+    </div>
+
+    <div class="side-block" id="side-projects"></div>
+
+    <div class="side-foot">
+      <a class="side-link" id="calendar-link" target="_blank" rel="noopener"><span class="ico" data-icon="link"></span>Moodle deadline calendar</a>
+      <button class="side-link" data-act="export"><span class="ico" data-icon="download"></span>Export backup</button>
+      <button class="side-link" data-act="import"><span class="ico" data-icon="upload"></span>Import backup</button>
+      <button class="side-link" data-act="settings"><span class="ico" data-icon="gear"></span>Settings</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+  </aside>
+
+  <div class="shell">
+    <header class="timerbar" id="timerbar">
+      <select id="tb-task" data-change="timer-task" aria-label="Task to study"></select>
+      <div class="seg" id="tb-mode">
+        <button data-act="timer-mode" data-mode="pomodoro">Pomodoro</button>
+        <button data-act="timer-mode" data-mode="stopwatch">Stopwatch</button>
+      </div>
+      <div class="tb-clock">
+        <span id="tb-time">25:00</span>
+        <span id="tb-phase">Focus</span>
+      </div>
+      <button class="btn primary" id="tb-go" data-act="timer-toggle">Start</button>
+      <button class="btn" id="tb-stop" data-act="timer-stop">Stop</button>
+      <button class="btn ghost" id="tb-skip" data-act="timer-skip" title="End this phase now">Skip</button>
+      <button class="btn ghost" data-act="focus-mode" title="Full screen focus view (F)"><span class="ico" data-icon="expand"></span>Focus</button>
+    </header>
+
+    <div id="banner"></div>
+    <main id="main" tabindex="-1"></main>
+  </div>
+
+  <div id="focus" class="focus hidden" aria-hidden="true"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="tip" class="tip hidden"></div>
+
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/views/today.js"></script>
+  <script src="js/views/week.js"></script>
+  <script src="js/views/projects.js"></script>
+  <script src="js/views/deadlines.js"></script>
+  <script src="js/views/stats.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
